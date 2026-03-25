@@ -1,0 +1,17 @@
+{
+  "name": "document-agent-flow",
+  "description": "Document Intelligence Agent flow with ingestion, retrieval, tool routing, and summarization.",
+  "steps": [
+    "ingest_document",
+    "chunk_document",
+    "generate_embeddings",
+    "store_in_postgres_pgvector",
+    "classify_intent",
+    "select_tool",
+    "run_retrieval",
+    "run_tool",
+    "store_agent_run",
+    "store_tool_call",
+    "return_structured_response"
+  ]
+}

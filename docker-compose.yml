@@ -1,0 +1,21 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: talktodoc-postgres
+    environment:
+      POSTGRES_DB: talktodoc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - talktodoc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d talktodoc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  talktodoc_pgdata:
